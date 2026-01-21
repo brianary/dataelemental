@@ -147,5 +147,67 @@ div>table {display:table-cell;padding:1em;vertical-align:top}
 <code>smalldatetime</code>, or <code>time</code><br/>(output type matches input type).</small>
 </td></tr>
 </tbody></table></div>
-
+<table><caption>Data Format Functions</caption>
+<thead>
+<tr>
+<th>purpose</th>
+<th>returns</th>
+<th>XML</th>
+<th>JSON</th>
+<th>regex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>match</td>
+<td><code>bit</code></td>
+<td><code>@xmlvalue.exist(@xquery)</code></td>
+<td><code>json_path_exists(@json, @path)</code></td>
+<td><code>regexp_like(@in, @pattern, @flags)</code></td>
+</tr>
+<tr>
+<td>query value</td>
+<td><var>varies</var></td>
+<td><code>@xmlvalue.value(@xquery, sqltype)</code></td>
+<td><code>json_value(@json, @path returning type)</code></td>
+<td><code>regexp_substr(@in, @pattern, @replacement, @start, @occurence, @flags, @group)</code></td>
+</tr>
+<tr>
+<td>query object</td>
+<td><var>varies</var></td>
+<td><code>@xmlvalue.query(@xquery)</code></td>
+<td><code>json_query(@json, @path with array wrapper)</code></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>query values</td>
+<td>table</td>
+<td><code>@xmlvalue.nodes(@xquery)</code></td>
+<td><code>openjson(@json, @path) with (colname type path as json)</code></td>
+<td><code>regexp_matches(@in, @pattern, @flags)</code></td>
+</tr>
+<tr>
+<td>set value</td>
+<td>character</td>
+<td><code>@xmlvalue.modify(@xmldml)</code></td>
+<td><code>json_modify(@json, @path, @newvalue)</code></td>
+<td><code>regexp_replace(@in, @pattern, @replacement, @start, @occurence, @flags)</code></td>
+</tr>
+<tr>
+<td colspan="5">
+<small><code>regexp_like</code> returns a simple boolean, and <code>@xmlvalue.modify()</code> returns <code>xml</code>.</small>
+<ul>
+<li><code>isjson(@in, @subtype)</code></li>
+<li><code>json_array(@value, @value, ...)</code></li>
+<li><code>json_arrayagg(@columnexpression)</code></li>
+<li><code>json_object(@key: @value, ...)</code></li>
+<li><code>json_objectagg(@colexpkey: @colexpvalue, ...)</code></li>
+<li><code>regexp_instr(@in, @pattern, @replacement, @start, @occurence, @flags, @group)</code></li>
+<li><code>regexp_count(@in, @pattern, @start, @flags)</code></li>
+<li><code>regexp_split_to_table(@in, @pattern, @flags)</code></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
 </body></html>
