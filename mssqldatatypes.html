@@ -68,19 +68,19 @@ div>table {display:table-cell;padding:1em;vertical-align:top}
 </tbody></table>
 <table><caption>Current Timestamp Variants</caption>
 <thead><tr><th>function</th><th>datatype</th><th>detail</th></tr></thead><tbody>
-<tr><td><a href="https://learn.microsoft.com/sql/t-sql/functions/current-timestamp-transact-sql">current_timestamp</a></td><td>datetime</td><td>ANSI SQL standard equivalent of getdate()</td></tr>
 <tr><td><a href="https://learn.microsoft.com/sql/t-sql/functions/current-date-transact-sql">current_date</a></td><td>varchar(10)</td><td>ANSI SQL system date</td></tr>
-<tr><td>{fn current_time()}</td><td>varchar(30)</td><td>ODBC cannonical system time</td></tr>
-<tr><td>{fn now()}</td><td>datetime</td><td>ODBC cannonical equivalent of getdate()</td></tr>
-<tr><td>getdate()</td><td>datetime</td><td>current system date and time</td></tr>
-<tr><td>getutcdate()</td><td>datetime</td><td>current UTC date and time</td></tr>
-<tr><td>sysdatetime()</td><td>datetime2(7)</td><td>current system date and time</td></tr>
-<tr><td>sysdatetimeoffset()</td><td>datetimeoffset(7)</td><td>current date and time with timezone</td></tr>
-<tr><td>sysutcdatetime()</td><td>datetime2</td><td>current UTC date and time</td></tr>
+<tr><td><a href="https://learn.microsoft.com/sql/t-sql/functions/current-timestamp-transact-sql">current_timestamp</a></td><td>datetime</td><td>ANSI SQL standard equivalent of getdate()</td></tr>
+<tr><td><a href="https://learn.microsoft.com/sql/t-sql/functions/current-timezone-transact-sql">current_timezone</a></td><td>datetime</td><td>returns the name of the system time zone</td></tr>
+<tr><td><a href="https://learn.microsoft.com/sql/t-sql/functions/current-timezone-id-transact-sql">current_timezone_id</a></td><td>datetime</td><td>returns the ID of the system time zone</td></tr>
+<tr><td><a href="https://learn.microsoft.com/sql/t-sql/functions/getdate-transact-sql">getdate</a>()</td><td>datetime</td><td>current system date and time</td></tr>
+<tr><td><a href="https://learn.microsoft.com/sql/t-sql/functions/getutcdate-transact-sql">getutcdate</a>()</td><td>datetime</td><td>current UTC date and time</td></tr>
+<tr><td><a href="https://learn.microsoft.com/sql/t-sql/functions/sysdatetime-transact-sql">sysdatetime</a>()</td><td>datetime2(7)</td><td>current system date and time</td></tr>
+<tr><td><a href="https://learn.microsoft.com/sql/t-sql/functions/sysdatetimeoffset-transact-sql">sysdatetimeoffset</a>()</td><td>datetimeoffset(7)</td><td>current date and time with timezone</td></tr>
+<tr><td><a href="https://learn.microsoft.com/sql/t-sql/functions/sysutcdatetime-transact-sql">sysutcdatetime</a>()</td><td>datetime2</td><td>current UTC date and time</td></tr>
 </tbody></table>
 </div>
 <div>
-<table><caption>convert(varchar,<var>datetime</var>,<var>n</var>)</caption>
+<table><caption><a href="https://learn.microsoft.com/sql/t-sql/functions/cast-and-convert-transact-sql">convert</a>(varchar,<var>datetime</var>,<var>n</var>)</caption>
 <thead><tr><th>code</th><th>2-digit<br>year<br>code</th><th>Format</th><th>Name</th></tr></thead>
 <tbody>
 <tr><td>0 or 100</td><td></td><td>MMM dd yyyy hh:mmtt</td><td>Default</td></tr>
@@ -134,14 +134,14 @@ div>table {display:table-cell;padding:1em;vertical-align:top}
 <tr><td>iso_week (thursday-week)</td><td>isowk or isoww</td><td>1</td><td>53</td></tr>
 <tr><td>millisecond</td><td>ms</td><td>0</td><td>999</td></tr>
 <tr><td colspan="5"><ul>
-<li><code><var>datetimish_new</var> = dateadd(<var>datepart</var>,<var>number</var>,<var>datetimish</var>)</code></li>
-<li><code><var>datetimish_new</var> = date_bucket(<var>datepart</var>,<var>number</var>,<var>datetimish</var>,<br/>
+<li><code><var>datetimish_new</var> = <a href="https://learn.microsoft.com/sql/t-sql/functions/dateadd-transact-sql">dateadd</a>(<var>datepart</var>,<var>number</var>,<var>datetimish</var>)</code></li>
+<li><code><var>datetimish_new</var> = <a href="https://learn.microsoft.com/sql/t-sql/functions/date-bucket-transact-sql">date_bucket</a>(<var>datepart</var>,<var>number</var>,<var>datetimish</var>,<br/>
 	<var>datetimish_origin</var> = '1900-01-01')</code> <sub>v2022</sub></li>
-<li><code><var>int_diff</var> = datediff(<var>datepart</var>,<var>from_datetimish</var>,<var>to_datetimish</var>)</code></li>
-<li><code><var>bigint_diff</var> = datediff_big(<var>datepart</var>,<var>from_datetimish</var>,<var>to_datetimish</var>)</code></li>
-<li><code><var>nvarchar_name</var> = datename(<var>datepart</var>,<var>datetimish</var>)</code></li>
-<li><code><var>int_value</var> = datepart(<var>datepart</var>,<var>datetimish</var>)</code></li>
-<li><code><var>datetimish_new</var> = datetrunc(<var>datepart</var>,<var>datetimish</var>)</code> <sub>v2022</sub></li>
+<li><code><var>int_diff</var> = <a href="https://learn.microsoft.com/sql/t-sql/functions/datediff-transact-sql">datediff</a>(<var>datepart</var>,<var>from_datetimish</var>,<var>to_datetimish</var>)</code></li>
+<li><code><var>bigint_diff</var> = <a href="https://learn.microsoft.com/sql/t-sql/functions/datediff-big-transact-sql">datediff_big</a>(<var>datepart</var>,<var>from_datetimish</var>,<var>to_datetimish</var>)</code></li>
+<li><code><var>nvarchar_name</var> = <a href="https://learn.microsoft.com/sql/t-sql/functions/datename-transact-sql">datename</a>(<var>datepart</var>,<var>datetimish</var>)</code></li>
+<li><code><var>int_value</var> = <a href="https://learn.microsoft.com/sql/t-sql/functions/datepart-transact-sql">datepart</a>(<var>datepart</var>,<var>datetimish</var>)</code></li>
+<li><code><var>datetimish_new</var> = <a href="https://learn.microsoft.com/sql/t-sql/functions/datetrunc-transact-sql">datetrunc</a>(<var>datepart</var>,<var>datetimish</var>)</code> <sub>v2022</sub></li>
 </ul>
 <small><var>datetimish</var> is <code>date</code>, <code>datetime</code>, <code>datetime2</code>, <code>datetimeoffset</code>, 
 <code>smalldatetime</code>, or <code>time</code><br/>(output type matches input type).</small>
@@ -152,59 +152,59 @@ div>table {display:table-cell;padding:1em;vertical-align:top}
 <tr>
 <th>purpose</th>
 <th>returns</th>
-<th>XML</th>
-<th>JSON</th>
-<th>regex</th>
+<th><a href="https://learn.microsoft.com/sql/t-sql/xml/xml-data-type-methods">XML</a></th>
+<th><a href="https://learn.microsoft.com/sql/t-sql/functions/json-functions-transact-sql">JSON</a></th>
+<th><a href="https://learn.microsoft.com/sql/t-sql/functions/regular-expressions-functions-transact-sql">regex</a></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>match</td>
 <td><code>bit</code></td>
-<td><code>@xmlvalue.exist(@xquery)</code></td>
-<td><code>json_path_exists(@json, @path)</code></td>
-<td><code>regexp_like(@in, @pattern, @flags)</code></td>
+<td><code>@xmlvalue.<a href="https://learn.microsoft.com/sql/t-sql/xml/exist-method-xml-data-type">exist</a>(@xquery)</code></td>
+<td><code><a href="https://learn.microsoft.com/sql/t-sql/functions/json-path-exists-transact-sql">json_path_exists</a>(@json, @path)</code></td>
+<td><code><a href="https://learn.microsoft.com/sql/t-sql/functions/regexp-like-transact-sql">regexp_like</a>(@in, @pattern, @flags)</code></td>
 </tr>
 <tr>
 <td>query value</td>
 <td><var>varies</var></td>
-<td><code>@xmlvalue.value(@xquery, sqltype)</code></td>
-<td><code>json_value(@json, @path returning type)</code></td>
-<td><code>regexp_substr(@in, @pattern, @replacement, @start, @occurence, @flags, @group)</code></td>
+<td><code>@xmlvalue.<a href="https://learn.microsoft.com/sql/t-sql/xml/value-method-xml-data-type">value</a>(@xquery, sqltype)</code></td>
+<td><code><a href="https://learn.microsoft.com/sql/t-sql/functions/json-value-transact-sql">json_value</a>(@json, @path returning type)</code></td>
+<td><code><a href="https://learn.microsoft.com/sql/t-sql/functions/regexp-substr-transact-sql">regexp_substr</a>(@in, @pattern, @replacement, @start, @occurence, @flags, @group)</code></td>
 </tr>
 <tr>
 <td>query object</td>
 <td><var>varies</var></td>
-<td><code>@xmlvalue.query(@xquery)</code></td>
-<td><code>json_query(@json, @path with array wrapper)</code></td>
+<td><code>@xmlvalue.<a href="https://learn.microsoft.com/sql/t-sql/xml/query-method-xml-data-type">query</a>(@xquery)</code></td>
+<td><code><a href="https://learn.microsoft.com/sql/t-sql/functions/json-query-transact-sql">json_query</a>(@json, @path with array wrapper)</code></td>
 <td>&mdash;</td>
 </tr>
 <tr>
 <td>query values</td>
 <td>table</td>
-<td><code>@xmlvalue.nodes(@xquery)</code></td>
-<td><code>openjson(@json, @path) with (colname type path as json)</code></td>
-<td><code>regexp_matches(@in, @pattern, @flags)</code></td>
+<td><code>@xmlvalue.<a href="https://learn.microsoft.com/sql/t-sql/xml/nodes-method-xml-data-type">nodes</a>(@xquery)</code></td>
+<td><code><a href="https://learn.microsoft.com/sql/t-sql/functions/openjson-transact-sql">openjson</a>(@json, @path) with (colname type path as json)</code></td>
+<td><code><a href="https://learn.microsoft.com/sql/t-sql/functions/regexp-matches-transact-sql">regexp_matches</a>(@in, @pattern, @flags)</code></td>
 </tr>
 <tr>
 <td>set value</td>
 <td>character</td>
-<td><code>@xmlvalue.modify(@xmldml)</code></td>
-<td><code>json_modify(@json, @path, @newvalue)</code></td>
-<td><code>regexp_replace(@in, @pattern, @replacement, @start, @occurence, @flags)</code></td>
+<td><code>@xmlvalue.<a href="https://learn.microsoft.com/sql/t-sql/xml/modify-method-xml-data-type">modify</a>(@xmldml)</code></td>
+<td><code><a href="https://learn.microsoft.com/sql/t-sql/functions/json-modify-transact-sql">json_modify</a>(@json, @path, @newvalue)</code></td>
+<td><code><a href="https://learn.microsoft.com/sql/t-sql/functions/regexp-replace-transact-sql">regexp_replace</a>(@in, @pattern, @replacement, @start, @occurence, @flags)</code></td>
 </tr>
 <tr>
 <td colspan="5">
 <small><code>regexp_like</code> returns a simple boolean, and <code>@xmlvalue.modify()</code> returns <code>xml</code>.</small>
 <ul>
-<li><code>isjson(@in, @subtype)</code></li>
-<li><code>json_array(@value, @value, ...)</code></li>
-<li><code>json_arrayagg(@columnexpression)</code></li>
-<li><code>json_object(@key: @value, ...)</code></li>
-<li><code>json_objectagg(@colexpkey: @colexpvalue, ...)</code></li>
-<li><code>regexp_instr(@in, @pattern, @replacement, @start, @occurence, @flags, @group)</code></li>
-<li><code>regexp_count(@in, @pattern, @start, @flags)</code></li>
-<li><code>regexp_split_to_table(@in, @pattern, @flags)</code></li>
+<li><code><a href="https://learn.microsoft.com/sql/t-sql/functions/isjson-transact-sql">isjson</a>(@in, @subtype)</code></li>
+<li><code><a href="https://learn.microsoft.com/sql/t-sql/functions/json-array-transact-sql">json_array</a>(@value, @value, ...)</code></li>
+<li><code><a href="https://learn.microsoft.com/sql/t-sql/functions/json-arrayagg-transact-sql">json_arrayagg</a>(@columnexpression)</code></li>
+<li><code><a href="https://learn.microsoft.com/sql/t-sql/functions/json-object-transact-sql">json_object</a>(@key: @value, ...)</code></li>
+<li><code><a href="https://learn.microsoft.com/sql/t-sql/functions/json-objectagg-transact-sql">json_objectagg</a>(@colexpkey: @colexpvalue, ...)</code></li>
+<li><code><a href="https://learn.microsoft.com/sql/t-sql/functions/regexp-instr-transact-sql">regexp_instr</a>(@in, @pattern, @replacement, @start, @occurence, @flags, @group)</code></li>
+<li><code><a href="https://learn.microsoft.com/sql/t-sql/functions/regexp-count-transact-sql">regexp_count</a>(@in, @pattern, @start, @flags)</code></li>
+<li><code><a href="https://learn.microsoft.com/sql/t-sql/functions/regexp-split-to-table-transact-sql">regexp_split_to_table</a>(@in, @pattern, @flags)</code></li>
 </ul>
 </td>
 </tr>
