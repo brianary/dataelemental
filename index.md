@@ -1,4 +1,4 @@
-👨🏻‍💻 dataelemental.dev
+﻿👨🏻‍💻 dataelemental.dev
 ====================
 
 General programming, scripting, data, and queries!
@@ -54,6 +54,6 @@ reason has been used all over the world, in cancer research, and by NASA.
 
 <footer>
     <a rel="me" href="https://mastodon.social/@dataelemental">🦣</a>
-    <a rel="me" href="https://mastodon.spotek.io/@brianary">🦣</a>
+    <a rel="me" href="https://pnw.zone/@brianary">🦣</a>
     <a href="https://bookwyrm.social/user/brianary">📚</a>
 </footer>
