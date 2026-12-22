@@ -17,6 +17,7 @@ Research/Articles
 References
 ----------
 
+- [Eponymous Laws](eponymous-laws.md) a list of rules, limits, and observations named after the person credited for them.
 - [C# History](csharp-history.html) helps to determine what version of C# is required for specific language features.
 - [SQL Server Datatypes QuickRef](mssqldatatypes.html) is something I put together in the '90s.
 - [Date and time formatting comparison](datetimeformats.md) compares .NET and the GNU `strftime` date and time formatting
